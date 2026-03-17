@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Kitchen Background</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Light, Soft Pastel Theme */
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fixed Background Container */
+        .kitchen-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none; /* Allows clicks to pass through to the frontend content */
+        }
+
+        /* Base Floating Item Styling */
+        .kitchen-item {
+            position: absolute;
+            bottom: -15%;
+            /* Make emojis act as flat monochromatic silhouettes using text-shadow hack */
+            color: transparent;
+            text-shadow: 0 0 0 rgba(160, 155, 150, 0.15); 
+            will-change: transform;
+        }
+
+        .inner {
+            display: inline-block;
+            will-change: transform, opacity;
+        }
+
+        /* Keyframes for Float Animation (Bottom to Top with Rotation) */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1; /* Fade in smoothly */
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0; /* Fade out at the top */
+            }
+        }
+
+        /* Keyframes for Swaying Animation (Left / Right Wind Effect) */
+        @keyframes sway {
+            0% { transform: translateX(-35px); }
+            100% { transform: translateX(35px); }
+        }
+
+        /* Application to specific unique items to ensure organic variance */
+        
+        .item1 { left: 5%; animation: sway 3s ease-in-out infinite alternate; }
+        .item1 .inner { animation: floatUp 15s linear infinite; font-size: 2.2rem; }
+
+        .item2 { left: 15%; animation: sway 4.2s ease-in-out infinite alternate-reverse; }
+        .item2 .inner { animation: floatUp 24s linear infinite 2s; font-size: 3rem; }
+
+        .item3 { left: 24%; animation: sway 3.5s ease-in-out infinite alternate; }
+        .item3 .inner { animation: floatUp 18s linear infinite 5s; font-size: 2.5rem; text-shadow: 0 0 0 rgba(160, 155, 150, 0.1); }
+
+        .item4 { left: 34%; animation: sway 4.5s ease-in-out infinite alternate-reverse; }
+        .item4 .inner { animation: floatUp 22s linear infinite 1s; font-size: 3.5rem; text-shadow: 0 0 0 rgba(160, 155, 150, 0.08); }
+
+        .item5 { left: 45%; animation: sway 3.2s ease-in-out infinite alternate; }
+        .item5 .inner { animation: floatUp 17s linear infinite 8s; font-size: 2.8rem; }
+
+        .item6 { left: 55%; animation: sway 4.8s ease-in-out infinite alternate-reverse; }
+        .item6 .inner { animation: floatUp 26s linear infinite 4s; font-size: 2.3rem; }
+
+        .item7 { left: 65%; animation: sway 3.7s ease-in-out infinite alternate; }
+        .item7 .inner { animation: floatUp 20s linear infinite 7s; font-size: 3.2rem; }
+
+        .item8 { left: 75%; animation: sway 4.1s ease-in-out infinite alternate-reverse; }
+        .item8 .inner { animation: floatUp 19s linear infinite 3s; font-size: 2.7rem; }
+
+        .item9 { left: 85%; animation: sway 3.4s ease-in-out infinite alternate; }
+        .item9 .inner { animation: floatUp 23s linear infinite 6s; font-size: 3.8rem; text-shadow: 0 0 0 rgba(160, 155, 150, 0.09); }
+
+        .item10 { left: 93%; animation: sway 4.6s ease-in-out infinite alternate-reverse; }
+        .item10 .inner { animation: floatUp 21s linear infinite 10s; font-size: 2.4rem; }
+
+        .item11 { left: 10%; animation: sway 3.9s ease-in-out infinite alternate; }
+        .item11 .inner { animation: floatUp 25s linear infinite 12s; font-size: 3.1rem; }
+
+        .item12 { left: 80%; animation: sway 4.3s ease-in-out infinite alternate-reverse; }
+        .item12 .inner { animation: floatUp 16s linear infinite 9s; font-size: 2.9rem; }
+
+
+        /* -------------------------------------
+           Demo Content Layer ensuring Readability 
+           ------------------------------------- */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85); /* Highly readable solid-ish background */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+
+        .glass-card h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .glass-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFA07A 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATED BACKGROUND LAYER -->
+    <div class="kitchen-bg-container">
+        <!-- We use characters to simulate perfect silhouettes and reduce HTTP requests/DOM heavy SVG loading -->
+        <div class="kitchen-item item1"><div class="inner">🥄</div></div>
+        <div class="kitchen-item item2"><div class="inner">🍴</div></div>
+        <div class="kitchen-item item3"><div class="inner">🔪</div></div>
+        <div class="kitchen-item item4"><div class="inner">🍳</div></div>
+        <div class="kitchen-item item5"><div class="inner">🍽️</div></div>
+        
+        <div class="kitchen-item item6"><div class="inner">🥄</div></div>
+        <div class="kitchen-item item7"><div class="inner">🍴</div></div>
+        <div class="kitchen-item item8"><div class="inner">🔪</div></div>
+        <div class="kitchen-item item9"><div class="inner">🍳</div></div>
+        <div class="kitchen-item item10"><div class="inner">🍽️</div></div>
+
+        <div class="kitchen-item item11"><div class="inner">🔪</div></div>
+        <div class="kitchen-item item12"><div class="inner">🍴</div></div>
+    </div>
+
+    <!-- CONTENT LAYER -->
+    <div class="content-wrapper">
+        <div class="glass-card">
+            <h1>Fresh Kitchen Background</h1>
+            <p>This is a purely CSS-based background. Spoons, forks, knives, plates, and pans naturally drift up and sway with the wind. The pastel aesthetics and low opacity ensure 100% readability for any core content placed in front.</p>
+            <button class="btn">Start Cooking</button>
+        </div>
+    </div>
+
+</body>
+</html>
